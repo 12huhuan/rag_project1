@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>员工手册智能问答系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>📚 员工手册助手</h2>
+                <p class="subtitle">基于RAG的智能问答</p>
+            </div>
+            <div class="sidebar-content">
+                <button class="new-chat-btn" onclick="newChat()">
+                    <span>➕</span> 新对话
+                </button>
+                <div class="chat-history">
+                    <h3>历史对话</h3>
+                    <ul id="historyList"></ul>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <label class="toggle-label">
+                    <input type="checkbox" id="showSources" checked>
+                    <span>显示参考文档</span>
+                </label>
+            </div>
+        </aside>
+
+        <!-- 主聊天区域 -->
+        <main class="chat-main">
+            <!-- 聊天消息区域 -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- 欢迎消息 -->
+                <div class="welcome-message">
+                    <div class="welcome-icon">🤖</div>
+                    <h1>员工手册智能问答</h1>
+                    <p>我是您的企业内部助手，可以回答关于公司规章制度、员工手册等问题。</p>
+                    <div class="example-questions">
+                        <p class="example-title">试着问我：</p>
+                        <button class="example-btn" onclick="askExample('公司员工行为规范有哪些要求？')">
+                            公司员工行为规范有哪些要求？
+                        </button>
+                        <button class="example-btn" onclick="askExample('请假流程是怎样的？')">
+                            请假流程是怎样的？
+                        </button>
+                        <button class="example-btn" onclick="askExample('公司有哪些福利待遇？')">
+                            公司有哪些福利待遇？
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <textarea
+                        id="userInput"
+                        placeholder="请输入您的问题..."
+                        rows="1"
+                        onkeydown="handleKeyDown(event)"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        <span class="send-icon">➤</span>
+                    </button>
+                </div>
+                <p class="input-hint">按 Enter 发送，Shift + Enter 换行</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- 加载动画 -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
